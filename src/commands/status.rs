@@ -11,7 +11,7 @@ pub async fn execute(gopro: &impl  GoProApi) -> Result<CameraState> {
 
     let state = gopro.get_camera_state().await?;
 
-    println!("{}", serde_json::to_string_pretty(&state)?);
+    info!("{}", serde_json::to_string_pretty(&state)?);
 
     Ok(state)
 }
@@ -20,6 +20,7 @@ pub async fn execute(gopro: &impl  GoProApi) -> Result<CameraState> {
 mod tests {
     use super::*;
     use std::collections::HashMap;
+    use crate::gopro::models::camera_state::StatusValue;
 
     struct MockGoProClient {
         state: CameraState,
@@ -47,8 +48,8 @@ mod tests {
     async fn test_correct_camera_state() {
         let expected_state = CameraState {
             status: HashMap::from([
-                ("1".to_string(), 1),
-                ("2".to_string(), 0),
+                ("1".to_string(), StatusValue::Integer(1)),
+                ("2".to_string(), StatusValue::Integer(0)),
             ]),
             settings: HashMap::from([
                 ("1".to_string(), 4),
