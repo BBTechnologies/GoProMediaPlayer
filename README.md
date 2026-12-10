@@ -1,1 +1,21 @@
 # GoProMediaPlayer
+A tool for connecting to a local GoPro via the USB connection with a HTTP connection.
+
+## GoPro USB Interface
+The GoPro supports the ability to retrieve data (including video files) from a USB connection to a computer.  
+
+After connecting the device to the computer, a HTTP server is enabled on the device and a client application on the computer can issue commands to the REST API.   
+
+The IP address for USB connections is 172.2X.1YZ.51:8080 where XYZ are the last three digits of the camera's serial number.  The serial number is obtained from the GoPro menu. Go to
+**Preferences** -> **About** --> **Camera Info**.
+
+## Supported Commands
+The commands currently implemented:
+
+* Get Camera State - GET /gopro/camera/state 
+* Get Media List - GET /gopro/media/list
+* Download a file - GET /videos/DCIM/{directory}/{filename}
+
+## References
+1. https://gopro.github.io/OpenGoPro/docs/#wifi
+2. https://gopro.github.io/OpenGoPro/http/
