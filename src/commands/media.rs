@@ -1,6 +1,7 @@
 use anyhow::Result;
-use crate::gopro::GoProApi;
+use crate::gopro::{GoProApi, MediaDirectory, MediaFile};
 use crate::gopro::MediaList;
+use tracing::info;
 
 pub async fn execute(gopro: &impl GoProApi) -> Result<MediaList> {
     let media_list = gopro.get_media_list().await?;
@@ -12,49 +13,71 @@ pub async fn execute(gopro: &impl GoProApi) -> Result<MediaList> {
 
 fn display_media(media_list: &MediaList) {
 
-    println!("\nGoPro Media Library");
-    println!("========================================");
+    info!("\nGoPro Media Library");
+    info!("========================================");
+    info!("Media ID: {}", media_list.identifier);
 
-    println!("Media ID: {}", media_list.identifier);
+    let summary = calculate_summary(media_list);
 
-    let mut total_files = 0;
-    let mut total_videos = 0;
+    info!("\n========================================");
+    info!("Total files: {}", summary.total_files);
+    info!("MP4 videos:  {}", summary.total_videos);
+}
 
-    for directory in &media_list.media {
+#[allow(dead_code)]
+pub struct MediaSummary {
+    pub total_files: usize,
+    pub total_videos: usize,
+}
 
-        println!("\nDirectory: {}", directory.directory);
+pub fn calculate_summary(media_list: &MediaList) -> MediaSummary {
+    let total_files = media_list.media
+        .iter()
+        .map(|media_directory| media_directory.files.len())
+        .sum();
 
-        for file in &directory.files {
+    let total_videos = media_list.media
+        .iter()
+        .flat_map(|media_directory| &media_directory.files)
+        .filter(|file| {
+            file.filename.to_lowercase().ends_with(".mp4")
+        })
+        .count();
 
-            total_files += 1;
-
-            if file.filename.to_lowercase().ends_with(".mp4") {
-
-                total_videos += 1;
-
-                let size_bytes =
-                    file.size.parse::<u64>().unwrap_or(0);
-
-                let size_gb =
-                    size_bytes as f64 / 1_000_000_000.0;
-
-                println!("\nVideo: {}", file.filename);
-                println!("  Size: {:.2} GB", size_gb);
-                println!("  Created: {}", file.created);
-                println!("  Modified: {}", file.modified);
-
-                if let Some(size) = &file.low_res_size {
-                    println!("  LRV size: {} bytes", size);
-                }
-
-                if let Some(status) = &file.low_res_status {
-                    println!("  LRV status: {}", status);
-                }
-            }
-        }
+    MediaSummary {
+        total_files,
+        total_videos
     }
+}
 
-    println!("\n========================================");
-    println!("Total files: {}", total_files);
-    println!("MP4 videos:  {}", total_videos);
+#[test]
+fn test_media_summary() {
+    let media_list = MediaList {
+        identifier: "test-GoPro".to_string(),
+        media: vec![
+            MediaDirectory {
+                directory: "100GOPRO".to_string(),
+                files: vec![
+                    create_test_file("file1.mp4"),
+                    create_test_file("file2.mp4"),
+                    create_test_file("file2.ttt"),
+                ]
+            }
+        ]
+    };
+
+    let summary = calculate_summary(&media_list);
+    assert_eq!(summary.total_videos, 2);
+    assert_eq!(summary.total_files, 3);
+}
+
+fn create_test_file(filename: &str) -> MediaFile {
+    MediaFile {
+        filename: filename.to_string(),
+        size: "1000000".to_string(),
+        created: "2026-12-11T10:00:00".to_string(),
+        modified: "NO".to_string(),
+        low_res_size: None,
+        low_res_status: None,
+    }
 }

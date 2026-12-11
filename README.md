@@ -16,6 +16,12 @@ The commands currently implemented:
 * Get Media List - GET /gopro/media/list
 * Download a file - GET /videos/DCIM/{directory}/{filename}
 
+## How to run
+
+```
+RUST_LOG=info ./target/debug/GoProMediaPlayer status
+```
+
 ## References
 1. https://gopro.github.io/OpenGoPro/docs/#wifi
 2. https://gopro.github.io/OpenGoPro/http/
