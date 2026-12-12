@@ -19,7 +19,12 @@ fn display_media(media_list: &MediaList) {
 
     let summary = calculate_summary(media_list);
 
-    info!("\n========================================");
+    for directory in media_list.media.iter() {
+        for file in directory.files.iter() {
+            info!("{}", file.filename);
+        }
+    }
+
     info!("Total files: {}", summary.total_files);
     info!("MP4 videos:  {}", summary.total_videos);
 }
