@@ -2,6 +2,7 @@ mod cli;
 mod commands;
 mod gopro;
 mod utils;
+mod gps;
 
 use anyhow::Result;
 use clap::Parser;
@@ -38,6 +39,14 @@ async fn main() -> Result<()> {
                 &filename,
                 &output_dir,
             ).await?;
+        }
+
+        cli::Command::Gps {
+            filename,
+        } => {
+            commands::gps::execute(
+              &filename
+            )?;
         }
     }
 

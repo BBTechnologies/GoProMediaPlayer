@@ -35,4 +35,10 @@ pub enum Command {
         #[arg(short, long, default_value = "downloads")]
         output_dir: PathBuf,
     },
+
+    /// Extract GPS info and write to file
+    Gps {
+        /// The input path and filename
+        filename: String,
+    },
 }
