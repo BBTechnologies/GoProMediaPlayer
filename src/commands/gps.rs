@@ -17,6 +17,7 @@ use crate::gps::{
         GpsOutput,
         csv::CsvOutput,
         gpx::GpxOutput,
+        geojson::GeoJsonOutput,
     },
 };
 
@@ -67,6 +68,7 @@ pub fn execute(filename: &str) -> Result<()> {
     let mut outputs: Vec<Box<dyn GpsOutput>> = vec![
         Box::new(CsvOutput::new("./downloads/track.csv")?),
         Box::new(GpxOutput::new("./downloads/track.gpx")?),
+        Box::new(GeoJsonOutput::new("./downloads/track.geojson")?),
     ];
 
     // Write GPS points.
