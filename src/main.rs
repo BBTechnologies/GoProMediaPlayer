@@ -48,6 +48,15 @@ async fn main() -> Result<()> {
               &filename
             )?;
         }
+        
+        cli::Command::Process {
+            output_dir,
+        } => {
+            commands::process::execute(
+                &gopro,
+                &output_dir,
+            ).await?;
+        }
     }
 
     Ok(())

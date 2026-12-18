@@ -39,4 +39,8 @@ pub enum Command {
         /// The input path and filename
         filename: String,
     },
+    Process {
+    #[arg(short, long, default_value = "downloads")]
+    output_dir: PathBuf,
+},
 }
