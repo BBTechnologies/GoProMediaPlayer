@@ -1,8 +1,6 @@
 use clap::{Parser, Subcommand};
 use std::path::PathBuf;
 
-const DEFAULT_BASE_URL: &str = "http://172.27.161.51:8080";
-
 #[derive(Parser, Debug)]
 #[command(
     name = "GoProMediaPlayer",
@@ -10,9 +8,9 @@ const DEFAULT_BASE_URL: &str = "http://172.27.161.51:8080";
     about = "GoPro media management and playback"
 )]
 pub struct Cli {
-    /// GoPro camera API base URL
-    #[arg(long, default_value = DEFAULT_BASE_URL)]
-    pub base_url: String,
+    /// GoPro camera serial number
+    #[arg(short, long)]
+    pub serial_number: String,
 
     #[command(subcommand)]
     pub command: Command,

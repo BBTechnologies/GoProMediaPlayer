@@ -18,8 +18,8 @@ async fn main() -> Result<()> {
         .init();
 
     let cli = cli::Cli::parse();
-
-    let gopro = gopro::GoProClient::new(cli.base_url)?;
+    let base_url = gopro::get_base_url(&cli.serial_number)?;
+    let gopro = gopro::GoProClient::new(base_url)?;
 
     match cli.command {
         cli::Command::Status => {
