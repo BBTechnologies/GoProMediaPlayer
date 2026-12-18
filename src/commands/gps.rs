@@ -4,6 +4,7 @@ use std::{
         Arc,
         atomic::AtomicBool,
     },
+    path::Path
 };
 
 use anyhow::{Context, bail, Result};
@@ -20,6 +21,10 @@ use crate::gps::{
         geojson::GeoJsonOutput,
     },
 };
+
+const CSV_FILENAME: &str = "track.csv";
+const GPX_FILENAME: &str = "track.gpx";
+const GEO_JSON_FILENAME: &str = "track.geojson";
 
 pub fn execute(filename: &str) -> Result<()> {
     info!("Executing GPS command for {}", filename);
@@ -65,10 +70,18 @@ pub fn execute(filename: &str) -> Result<()> {
     info!("Extracted {} GPS points", gps_points.len());
 
     // Create output files.
+    let output_dir = Path::new(filename)
+        .parent()
+        .with_context(|| format!("Failed to get parent directory of {}", filename))?;
+
+    let csv_path = output_dir.join(CSV_FILENAME);
+    let gpx_path = output_dir.join(GPX_FILENAME);
+    let geo_json_path = output_dir.join(GEO_JSON_FILENAME);
+
     let mut outputs: Vec<Box<dyn GpsOutput>> = vec![
-        Box::new(CsvOutput::new("./downloads/track.csv")?),
-        Box::new(GpxOutput::new("./downloads/track.gpx")?),
-        Box::new(GeoJsonOutput::new("./downloads/track.geojson")?),
+        Box::new(CsvOutput::new(csv_path.to_str().context("Invalid CSV path")?)?),
+        Box::new(GpxOutput::new(gpx_path.to_str().context("Invalid GPX path")?)?),
+        Box::new(GeoJsonOutput::new(geo_json_path.to_str().context("Invalid GeoJSON path")?)?),
     ];
 
     // Write GPS points.
