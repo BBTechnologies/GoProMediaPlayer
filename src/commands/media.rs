@@ -1,4 +1,4 @@
-use anyhow::Result;
+use anyhow::{bail, Result};
 use crate::gopro::{GoProApi, MediaDirectory, MediaFile};
 use crate::gopro::MediaList;
 use tracing::info;
