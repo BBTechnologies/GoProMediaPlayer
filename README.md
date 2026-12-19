@@ -4,7 +4,7 @@ A tool for connecting to a local GoPro via the USB connection with a HTTP connec
 Note this only supports the GPMF (GoPro Metadata Format) telemetry track in GPS9 format. This is typically for models after HERO11.
 
 ## Quick Summary to get started
-You probably here because to download all the GoPro videos and telemetry track.
+You probably here because you want to download all the GoPro videos and telemetry track. Here are the necessary steps:
 
 1. Get your GoPro serial number from the device.  Scroll to **Preferences** -> **About** --> **Camera Info**.
 2. Plug the USB into the computer and select Allow USB data access 
