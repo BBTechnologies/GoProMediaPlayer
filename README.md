@@ -10,6 +10,8 @@ You probably here because to download all the GoPro videos and telemetry track.
 2. Plug the USB into the computer and select Allow USB data access 
 3. Run `./GoProMediaPlayer  --serial-number <serial_number> process `.  The .MP4 videos and telemetry is saved locally in the ./downloads folder. 
 
+The extracted telemetry is in CSV, GPX and GeoJSON formats.
+
 ![see](./images/img.png)
 
 ## GoPro USB Interface

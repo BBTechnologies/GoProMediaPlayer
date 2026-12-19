@@ -1,1 +1,1 @@
-pub mod finder;
+pub mod reveal_in_file_manager;
