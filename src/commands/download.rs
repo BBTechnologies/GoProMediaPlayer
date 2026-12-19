@@ -7,7 +7,7 @@ use tokio::io::AsyncWriteExt;
 use tracing::info;
 
 use crate::gopro::{GoProApi, MediaDirectory, MediaFile, MediaList};
-use crate::utils::finder;
+use crate::utils::reveal_in_file_manager;
 
 pub async fn execute(
     gopro: &impl GoProApi,
@@ -180,6 +180,6 @@ async fn finalise_download(
     info!("Saved to: {}", output_path.display());
 
     // Open Finder and highlight the downloaded file
-    finder::reveal_in_finder(&output_path)?;
+    reveal_in_file_manager::reveal_in_finder(&output_path)?;
     Ok(())
 }
