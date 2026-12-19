@@ -1,14 +1,14 @@
-# GoProMediaPlayer
-A tool for connecting to a local GoPro via the USB connection with a HTTP connection and returning the GPS track from videos.
+# About GoProMediaPlayer
+A software tool for connecting to a local GoPro via the USB connection and returning both the videos and the GPS track from each video.
 
-Note this only supports the GPMF (GoPro Metadata Format) telemetry track in GPS9 format. This is typically for models after HERO11.
+Note this only supports the GPMF (GoPro Metadata Format) telemetry track in GPS9 format. This is typically for models after HERO11. GPS5 format is used for all models and therefore this program is not for you.
 
 ## Quick Summary to get started
-You probably here because you want to download all the GoPro videos and telemetry track. Here are the necessary steps:
+You are probably here because you want to download all the GoPro videos and telemetry track. Here are the necessary steps:
 
 1. Get your GoPro serial number from the device.  Scroll to **Preferences** -> **About** --> **Camera Info**.
 2. Plug the USB into the computer and select Allow USB data access 
-3. Run `./GoProMediaPlayer  --serial-number <serial_number> process `.  The .MP4 videos and telemetry is saved locally in the ./downloads folder. 
+3. Run `./GoProMediaPlayer  --serial-number <serial_number> process `.  The .MP4 videos and telemetry are saved locally in the `./downloads` folder. 
 
 The extracted telemetry is in CSV, GPX and GeoJSON formats.
 
