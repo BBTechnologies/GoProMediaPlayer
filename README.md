@@ -1,7 +1,7 @@
 # About GoProMediaPlayer
 A software tool for connecting to a local GoPro via the USB connection and returning both the videos and the GPS track from each video.
 
-Note this only supports the GPMF (GoPro Metadata Format) telemetry track in GPS9 format. This is typically for models after HERO11. GPS5 format is used for all models and therefore this program is not for you.
+Note this only supports the GPMF (GoPro Metadata Format) telemetry track in GPS9 format. This is typically for models after HERO11. GPS5 format is used for earlier models and therefore this program is not for you.
 
 ## Quick Summary to get started
 You are probably here because you want to download all the GoPro videos and telemetry track. Here are the necessary steps:
