@@ -43,13 +43,6 @@ pub async fn execute(
         format!("{}.part", file.filename)
     );
 
-    if fs::try_exists(&output_path).await? {
-        bail!(
-            "File already exists: {}",
-            output_path.display()
-        );
-    }
-
     download_to_temp(
         gopro,
         &directory.directory,
